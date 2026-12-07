@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/qrcode
   </h1>
@@ -72,6 +72,16 @@ app.use(MomoQrCode)
 
 Բոլոր տարբերակները [Storybook](https://momo-framework.github.io/ui-qrcode/)-ում են։
 
+## Սքիլ ԱԲ գործակալների համար
+
+Փաթեթում կա `momo-qrcode` սքիլը `dist/skills/momo-qrcode`-ում։ Կիտի տեղադրիչը այն պատճենում է `.claude/skills` կիտի սքիլի հետ միասին՝
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+`QrCode`-ի նշումը `src/components/QrCode.md`-ն է, build-ը կոդից ավելացնում է API-ն։ Կանոնները [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md)-ում են։
+
 ## Մշակում
 
 ```bash
@@ -87,7 +97,7 @@ pnpm storybook
 
 ## Կարգավիճակ
 
-Տարբերակ 0.1.0, սպասարկվում է։ Աշխատում է `@momo-framework/ui` 0.17-ի և 0.18-ի հետ։
+Տարբերակ 0.2.0, սպասարկվում է։ Աշխատում է `@momo-framework/ui` 0.17-ից 0.19-ի հետ։
 
 ## Լիցենզիա
 

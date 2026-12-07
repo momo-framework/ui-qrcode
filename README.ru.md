@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/qrcode
   </h1>
@@ -72,6 +72,16 @@ app.use(MomoQrCode)
 
 Все варианты есть в [Storybook](https://momo-framework.github.io/ui-qrcode/).
 
+## Скилл для ИИ-агентов
+
+Пакет поставляет скилл `momo-qrcode` в `dist/skills/momo-qrcode`. Установщик кита копирует его в `.claude/skills` вместе со скиллом кита:
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+Заметка `QrCode` лежит в `src/components/QrCode.md`, сборка добавляет API из кода. Правила в [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md).
+
 ## Разработка
 
 ```bash
@@ -87,7 +97,7 @@ pnpm storybook
 
 ## Статус
 
-Версия 0.1.0, поддерживается. Работает с `@momo-framework/ui` 0.17 и 0.18.
+Версия 0.2.0, поддерживается. Работает с `@momo-framework/ui` от 0.17 до 0.19.
 
 ## Лицензия
 
