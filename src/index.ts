@@ -1,0 +1,23 @@
+import type { App, Plugin } from 'vue'
+import QrCode from './components/QrCode.vue'
+
+export const components = { QrCode }
+
+export interface MomoQrCodeOptions {
+  prefix?: string
+}
+
+export const MomoQrCode: Plugin<[MomoQrCodeOptions?]> = {
+  install(app: App, options: MomoQrCodeOptions = {}) {
+    const prefix = options.prefix ?? 'M'
+    for (const [name, component] of Object.entries(components)) {
+      app.component(`${prefix}${name}`, component)
+    }
+  },
+}
+
+export default MomoQrCode
+
+export { QrCode }
+export { qrMatrix, qrSvg } from './path.ts'
+export type { QrCorrection, QrMatrix } from './path.ts'
