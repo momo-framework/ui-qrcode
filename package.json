@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/qrcode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "QR code of Momo UI: an SVG code of any text, for authenticator apps, links and pairing; with a Nuxt module",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",

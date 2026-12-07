@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/qrcode
   </h1>
@@ -97,7 +97,7 @@ pnpm storybook
 
 ## Статус
 
-Версия 0.2.0, поддерживается. Работает с `@momo-framework/ui` от 0.17 до 0.19.
+Версия 0.2.1, поддерживается. Работает с `@momo-framework/ui` от 0.17 до 0.19.
 
 ## Лицензия
 
