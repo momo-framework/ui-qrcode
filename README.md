@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/qrcode
   </h1>
@@ -72,6 +72,16 @@ app.use(MomoQrCode)
 
 Every variant is in the [Storybook](https://momo-framework.github.io/ui-qrcode/).
 
+## Skill for AI agents
+
+The package ships the skill `momo-qrcode` in `dist/skills/momo-qrcode`. The installer of the kit copies it into `.claude/skills` with the skill of the kit:
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+The note of `QrCode` is `src/components/QrCode.md`, the build adds the API from the code. The rules are in [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md).
+
 ## Development
 
 ```bash
@@ -87,7 +97,7 @@ pnpm storybook
 
 ## Status
 
-Version 0.1.0, maintained. Works with `@momo-framework/ui` 0.17 and 0.18.
+Version 0.2.0, maintained. Works with `@momo-framework/ui` 0.17 to 0.19.
 
 ## License
 
