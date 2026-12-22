@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { useLocale } from '@momo-framework/ui'
 import { QrCode, qrSvg } from '../src/index.ts'
 import { docs, kit, note } from './kit.ts'
 
@@ -148,4 +150,56 @@ export const Download: Story = {
 export const Unstyled: Story = {
   args: { unstyled: true, pt: { root: { width: 160, height: 160 }, background: { fill: 'white' }, modules: { fill: 'black' } } },
   parameters: note('With `unstyled` the kit adds no class: size and colours come through `pt`.'),
+}
+
+export const Changing: Story = {
+  parameters: note('The value, the correction and the language change at runtime. A text that no code can hold leaves words in place of the picture and sends `error`.'),
+  render: () => ({
+    components: kit,
+    setup: () => ({ locale: useLocale() }),
+    data: () => ({ value: 'https://smile.am/book', correction: 'L', problem: '' }),
+    computed: {
+      long(this: { value: string }) {
+        return this.value.length > 100
+      },
+    },
+    methods: {
+      grow(this: { value: string, problem: string }) {
+        this.problem = ''
+        this.value = this.value.length > 100 ? 'https://smile.am/book' : 'smile '.repeat(600)
+      },
+    },
+    template: `
+      <div class="sb-row" style="align-items: start; gap: 2rem">
+        <div class="sb-stack-sm" style="min-width: 16rem">
+          <Field label="Link"><Input v-model="value" /></Field>
+          <SegmentedControl v-model="correction" :options="['L', 'M', 'Q', 'H'].map(value => ({ value, label: value }))" label="Correction" />
+          <div class="sb-row">
+            <Button variant="outline" @click="locale.set(locale.code.value === 'en' ? 'ru' : 'en')">Switch the language</Button>
+            <Button variant="outline" @click="grow">{{ long ? 'Shorten the text' : 'Write 3,600 characters' }}</Button>
+          </div>
+          <span class="sb-code">{{ problem ? 'error: ' + problem : 'no error' }}</span>
+        </div>
+        <QrCode :value="value" :correction="correction" style="--m-qr-size: 9rem" @error="problem = $event.problem" />
+      </div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const path = () => canvasElement.querySelector('[data-scope="qr-code"][data-part="modules"]')?.getAttribute('d')
+    const first = path()
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Link' }), '/2026')
+    const longer = path()
+    await expect(longer).not.toBe(first)
+    await userEvent.click(canvas.getByRole('radio', { name: 'H' }))
+    await expect(path()).not.toBe(longer)
+    await userEvent.click(canvas.getByRole('button', { name: 'Write 3,600 characters' }))
+    await expect(canvas.getByRole('img', { name: 'QR code. The text is too long for a QR code' })).toBeVisible()
+    await expect(canvas.getByText('error: length')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Shorten the text' }))
+    await expect(canvas.getByRole('img', { name: 'QR code' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Switch the language' }))
+    await expect(await canvas.findByRole('img', { name: 'QR-код' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Switch the language' }))
+    await waitFor(() => expect(canvas.getByRole('img', { name: 'QR code' })).toBeVisible())
+  },
 }

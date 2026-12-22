@@ -7,8 +7,34 @@ export interface QrMatrix {
   path: string
 }
 
+export type QrProblem = 'margin' | 'length'
+
+const LARGEST_MARGIN = 64
+
+export class QrError extends RangeError {
+  readonly problem: QrProblem
+
+  constructor(problem: QrProblem, message: string, options?: ErrorOptions) {
+    super(message, options)
+    this.name = 'QrError'
+    this.problem = problem
+  }
+}
+
+function encoded(value: string, correction: QrCorrection, margin: number) {
+  if (!Number.isInteger(margin) || margin < 0 || margin > LARGEST_MARGIN) {
+    throw new QrError('margin', `The margin of a QR code is a whole number of modules from 0 to ${LARGEST_MARGIN}, got ${margin}`)
+  }
+  try {
+    return encode(value, { ecc: correction, border: margin })
+  }
+  catch (cause) {
+    throw new QrError('length', `The text does not fit a QR code with correction ${correction}`, { cause })
+  }
+}
+
 export function qrMatrix(value: string, correction: QrCorrection = 'M', margin = 4): QrMatrix {
-  const { size, data } = encode(value, { ecc: correction, border: margin })
+  const { size, data } = encoded(value, correction, margin)
   const path = data.flatMap((row, y) => runsOf(row).map(([x, length]) => `M${x} ${y}h${length}v1h-${length}z`)).join('')
   return { size, path }
 }

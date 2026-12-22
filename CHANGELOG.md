@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- `QrError` with `problem` `length` or `margin`, thrown by `qrMatrix` and `qrSvg`; the event `error` and the part `message` of `QrCode`.
+
+### Changed
+
+- The Nuxt module needs `@momo-framework/nuxt` 0.12 and shares its base with the other packages of the kit. `@nuxt/kit` is no longer installed with the package, so an app on plain Vue gets no Nuxt.
+- Works with `@momo-framework/ui` 0.21 and 0.22.
+- `margin` takes a whole number from 0 to 64. A negative, fractional or endless one throws instead of drawing a broken SVG.
+- The package no longer holds source maps, so the archive is 22 KB instead of 25 KB. The sources are in the repository under the tag of the release.
+
+### Fixed
+
+- `styles: false` of the Nuxt module leaves out the CSS of the package, and `styles: true` keeps it with `unstyled: true` of the kit. The option used to do nothing.
+- A text too long for a QR code no longer breaks the page: `QrCode` shows a message in its place, in English, Russian or Armenian.
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed

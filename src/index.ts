@@ -1,6 +1,12 @@
 import type { App, Plugin } from 'vue'
 import QrCode from './components/QrCode.vue'
 
+declare module '@momo-framework/ui' {
+  interface PartNames {
+    'qr-code': 'root' | 'background' | 'modules' | 'message'
+  }
+}
+
 export const components = { QrCode }
 
 export interface MomoQrCodeOptions {
@@ -19,5 +25,5 @@ export const MomoQrCode: Plugin<[MomoQrCodeOptions?]> = {
 export default MomoQrCode
 
 export { QrCode }
-export { qrMatrix, qrSvg } from './path.ts'
-export type { QrCorrection, QrMatrix } from './path.ts'
+export { QrError, qrMatrix, qrSvg } from './path.ts'
+export type { QrCorrection, QrMatrix, QrProblem } from './path.ts'
