@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The Nuxt module needs `@momo-framework/nuxt` 0.12 and shares its base with the other packages of the kit. `@nuxt/kit` is no longer installed with the package, so an app on plain Vue gets no Nuxt.
 - Works with `@momo-framework/ui` 0.21 and 0.22.
 - `margin` takes a whole number from 0 to 64. A negative, fractional or endless one throws instead of drawing a broken SVG.
+- The package no longer holds source maps, so the archive is 22 KB instead of 25 KB. The sources are in the repository under the tag of the release.
 
 ### Fixed
 
