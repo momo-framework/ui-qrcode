@@ -1,6 +1,12 @@
 import type { App, Plugin } from 'vue'
 import QrCode from './components/QrCode.vue'
 
+declare module '@momo-framework/ui' {
+  interface PartNames {
+    'qr-code': 'root' | 'background' | 'modules' | 'message'
+  }
+}
+
 export const components = { QrCode }
 
 export interface MomoQrCodeOptions {
