@@ -9,6 +9,7 @@
 
 @layer momo.components {
   .m-qr-code { display: block; inline-size: var(--m-qr-size); max-inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: var(--m-radius-sm); }
+  .m-qr-code[data-failed] { display: grid; place-items: center; padding: var(--m-space-4); border: 1px solid var(--m-border); color: var(--m-text-muted); text-align: center; overflow-wrap: anywhere; }
   .m-qr-code > [data-part='background'] { fill: var(--m-qr-light); }
   .m-qr-code > [data-part='modules'] { fill: var(--m-qr-dark); }
 }

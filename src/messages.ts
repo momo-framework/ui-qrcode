@@ -1,9 +1,9 @@
 import { useConfig } from '@momo-framework/ui'
 
 const MESSAGES = {
-  en: { label: 'QR code' },
-  ru: { label: 'QR-код' },
-  hy: { label: 'QR կոդ' },
+  en: { label: 'QR code', length: 'The text is too long for a QR code', margin: 'The margin of the QR code is wrong' },
+  ru: { label: 'QR-код', length: 'Текст не помещается в QR-код', margin: 'Неверное поле QR-кода' },
+  hy: { label: 'QR կոդ', length: 'Տեքստը չի տեղավորվում QR կոդում', margin: 'QR կոդի լուսանցքը սխալ է' },
 }
 
 export type QrMessage = keyof typeof MESSAGES.en

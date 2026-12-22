@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `QrError` with `problem` `length` or `margin`, thrown by `qrMatrix` and `qrSvg`; the event `error` and the part `message` of `QrCode`.
+
+### Changed
+
+- `margin` takes a whole number from 0 to 64. A negative, fractional or endless one throws instead of drawing a broken SVG.
+
+### Fixed
+
+- A text too long for a QR code no longer breaks the page: `QrCode` shows a message in its place, in English, Russian or Armenian.
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed

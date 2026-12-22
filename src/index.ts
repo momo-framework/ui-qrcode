@@ -19,5 +19,5 @@ export const MomoQrCode: Plugin<[MomoQrCodeOptions?]> = {
 export default MomoQrCode
 
 export { QrCode }
-export { qrMatrix, qrSvg } from './path.ts'
-export type { QrCorrection, QrMatrix } from './path.ts'
+export { QrError, qrMatrix, qrSvg } from './path.ts'
+export type { QrCorrection, QrMatrix, QrProblem } from './path.ts'
